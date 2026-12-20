@@ -1,0 +1,13 @@
+<resources>
+    <color name="surface">#ffffff</color>
+    <color name="heading">#112d53</color>
+    <color name="body">#486078</color>
+    <color name="action">#2057cf</color>
+    <color name="onAction">#ffffff</color>
+    <color name="secondary">#eaf1fc</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:colorAccent">@color/action</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

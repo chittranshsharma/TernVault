@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ternvault</title>
+    <link rel="icon" href="tern.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="entry" hidden>
+      <section class="intro">
+        <div class="brand"><img alt="" src="tern.svg" />Ternvault</div>
+        <h1 id="welcome">Create a vault</h1>
+        <p id="explain"></p>
+        <form id="login">
+          <label id="profile-select">Vault<select id="profile"></select></label>
+          <label id="create-name"
+            >Vault name<input
+              id="alias"
+              placeholder="Personal"
+              maxlength="40"
+              autocomplete="off"
+          /></label>
+          <label
+            >Passphrase<input
+              id="password"
+              required
+              minlength="12"
+              autocomplete="off"
+              type="password"
+          /></label>
+          <label id="repeat-label"
+            >Confirm passphrase<input
+              id="repeat"
+              type="password"
+              autocomplete="off"
+          /></label>
+          <button class="primary" id="unlock">Unlock</button>
+        </form>
+        <button id="use-key" hidden>Unlock with device</button>
+        <button id="switch-mode" class="link"></button>
+        <button class="link exit">Quit</button>
+        <p id="login-error" role="alert"></p>
+      </section>
+    </main>
+    <div id="shell" hidden>
+      <aside id="rail">
+        <div class="brand"><img alt="" src="tern.svg" />Ternvault</div>
+        <button id="profile-button">
+          <span id="avatar"></span
+          ><span
+            ><strong id="vault-name"></strong
+            ><small id="vault-kind"></small></span
+          ><i data-i="chevrons-up-down"></i>
+        </button>
+        <nav aria-label="Library" id="nav"></nav>
+        <div id="usage">
+          <strong><i data-i="hard-drive"></i>Storage</strong>
+          <p id="volume"></p>
+          <svg
+            id="meter"
+            viewBox="0 0 100 5"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          ></svg
+          ><small id="saved"></small>
+        </div>
+        <div id="bottom">
+          <button data-page="settings"><i data-i="settings"></i>Settings</button
+          ><button id="lock"></button>
+        </div>
+      </aside>
+      <div id="workspace">
+        <header>
+          <button id="menu" aria-label="Toggle navigation">
+            <i data-i="menu"></i>
+          </button>
+          <div class="search">
+            <i data-i="search"></i
+            ><input
+              type="search"
+              id="query"
+              placeholder="Search your vault"
+              aria-label="Search your vault"
+            /><kbd>Ctrl K</kbd>
+          </div>
+          <button id="tasks" title="Transfers">
+            <i data-i="cloud"></i><span id="connection">Local vault</span>
+          </button>
+          <button id="add" class="primary"><i data-i="upload"></i>Upload</button
+          ><input type="file" multiple id="picker" hidden />
+        </header>
+        <main id="main">
+          <div id="crumbs"></div>
+          <div class="title">
+            <div class="context">
+              <h1 id="title">My files</h1>
+              <span id="demo-label" hidden>Temporary demo</span>
+            </div>
+            <button id="mkdir"><i data-i="folder-plus"></i>New folder</button>
+          </div>
+          <section id="recent">
+            <h2>Recent files</h2>
+            <div id="strip"></div>
+          </section>
+          <section id="listing">
+            <div class="tools">
+              <h2 id="listname">All files</h2>
+              <select id="filter" aria-label="Filter files">
+                <option value="">All types</option>
+                <option>Images</option>
+                <option>Video</option>
+                <option>Audio</option>
+                <option>Documents</option>
+                <option>Other</option>
+              </select>
+              <button id="layout" class="plain" aria-label="Grid view"></button>
+            </div>
+            <div class="row head">
+              <button data-sort="name">Name</button
+              ><button data-sort="time">Modified</button
+              ><button data-sort="size">Size</button>
+            </div>
+            <div id="rows"></div>
+            <button id="more" hidden>Show more</button>
+            <p class="empty" id="empty" hidden></p>
+          </section>
+          <section id="tools" hidden></section>
+        </main>
+      </div>
+    </div>
+    <dialog id="drawer" aria-labelledby="file-name">
+      <div class="drawer-title">
+        <h2 id="file-name"></h2>
+        <button class="plain" id="close" aria-label="Close file">
+          <i data-i="x"></i>
+        </button>
+      </div>
+      <div id="preview"></div>
+      <div id="details"></div>
+      <div id="actions"></div>
+      <p id="feedback" role="status"></p>
+    </dialog>
+    <dialog id="modal" aria-labelledby="ask-title">
+      <form id="prompt">
+        <h2 id="ask-title"></h2>
+        <p id="description"></p>
+        <div id="fields"></div>
+        <p id="warning" role="alert"></p>
+        <div class="buttons">
+          <button type="button" id="cancel">Cancel</button
+          ><button id="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+    <script src="key.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

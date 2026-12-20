@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T18:51:10.158Z",
+  "title": "Design System: Ternvault",
+  "extensions": {
+    "colorMeta": {
+      "sea": {
+        "role": "primary",
+        "displayName": "Deep sea",
+        "canonical": "#112d53",
+        "tonalRamp": [
+          "oklch(15% 0.0185 256.9)",
+          "oklch(26% 0.0346 256.9)",
+          "oklch(38% 0.0600 256.9)",
+          "oklch(49% 0.0769 256.9)",
+          "oklch(61% 0.0739 256.9)",
+          "oklch(72% 0.0569 256.9)",
+          "oklch(84% 0.0331 256.9)",
+          "oklch(95% 0.0108 256.9)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action blue",
+        "canonical": "#2057cf",
+        "tonalRamp": [
+          "oklch(15% 0.0467 262.8)",
+          "oklch(26% 0.0876 262.8)",
+          "oklch(38% 0.1518 262.8)",
+          "oklch(49% 0.1946 262.8)",
+          "oklch(61% 0.1868 262.8)",
+          "oklch(72% 0.1440 262.8)",
+          "oklch(84% 0.0837 262.8)",
+          "oklch(95% 0.0272 262.8)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Deep action blue",
+        "canonical": "#1545aa",
+        "tonalRamp": [
+          "oklch(15% 0.0408 262.5)",
+          "oklch(26% 0.0766 262.5)",
+          "oklch(38% 0.1327 262.5)",
+          "oklch(49% 0.1701 262.5)",
+          "oklch(61% 0.1633 262.5)",
+          "oklch(72% 0.1259 262.5)",
+          "oklch(84% 0.0732 262.5)",
+          "oklch(95% 0.0238 262.5)"
+        ]
+      },
+      "current": {
+        "role": "primary",
+        "displayName": "Current page",
+        "canonical": "#295490",
+        "tonalRamp": [
+          "oklch(15% 0.0264 257.2)",
+          "oklch(26% 0.0494 257.2)",
+          "oklch(38% 0.0856 257.2)",
+          "oklch(49% 0.1098 257.2)",
+          "oklch(61% 0.1054 257.2)",
+          "oklch(72% 0.0813 257.2)",
+          "oklch(84% 0.0472 257.2)",
+          "oklch(95% 0.0154 257.2)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#142942",
+        "tonalRamp": [
+          "oklch(15% 0.0129 253.9)",
+          "oklch(26% 0.0243 253.9)",
+          "oklch(38% 0.0420 253.9)",
+          "oklch(49% 0.0539 253.9)",
+          "oklch(61% 0.0517 253.9)",
+          "oklch(72% 0.0399 253.9)",
+          "oklch(84% 0.0232 253.9)",
+          "oklch(95% 0.0075 253.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#536a80",
+        "tonalRamp": [
+          "oklch(15% 0.0107 247.6)",
+          "oklch(26% 0.0200 247.6)",
+          "oklch(38% 0.0347 247.6)",
+          "oklch(49% 0.0445 247.6)",
+          "oklch(61% 0.0427 247.6)",
+          "oklch(72% 0.0329 247.6)",
+          "oklch(84% 0.0191 247.6)",
+          "oklch(95% 0.0062 247.6)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#dfe6ee",
+        "tonalRamp": [
+          "oklch(15% 0.0032 251.6)",
+          "oklch(26% 0.0060 251.6)",
+          "oklch(38% 0.0103 251.6)",
+          "oklch(49% 0.0132 251.6)",
+          "oklch(61% 0.0127 251.6)",
+          "oklch(72% 0.0098 251.6)",
+          "oklch(84% 0.0057 251.6)",
+          "oklch(95% 0.0019 251.6)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#f3f7fa",
+        "tonalRamp": [
+          "oklch(15% 0.0014 239.8)",
+          "oklch(26% 0.0026 239.8)",
+          "oklch(38% 0.0046 239.8)",
+          "oklch(49% 0.0059 239.8)",
+          "oklch(61% 0.0056 239.8)",
+          "oklch(72% 0.0043 239.8)",
+          "oklch(84% 0.0025 239.8)",
+          "oklch(95% 0.0008 239.8)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(49% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(72% 0.0000 89.9)",
+          "oklch(84% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Rust",
+        "canonical": "#9f3a28",
+        "tonalRamp": [
+          "oklch(15% 0.0332 32.3)",
+          "oklch(26% 0.0622 32.3)",
+          "oklch(38% 0.1078 32.3)",
+          "oklch(49% 0.1382 32.3)",
+          "oklch(61% 0.1327 32.3)",
+          "oklch(72% 0.1023 32.3)",
+          "oklch(84% 0.0594 32.3)",
+          "oklch(95% 0.0193 32.3)"
+        ]
+      },
+      "images": {
+        "role": "secondary",
+        "displayName": "Image blue",
+        "canonical": "#3359c8",
+        "tonalRamp": [
+          "oklch(15% 0.0428 265.9)",
+          "oklch(26% 0.0802 265.9)",
+          "oklch(38% 0.1391 265.9)",
+          "oklch(49% 0.1783 265.9)",
+          "oklch(61% 0.1712 265.9)",
+          "oklch(72% 0.1319 265.9)",
+          "oklch(84% 0.0767 265.9)",
+          "oklch(95% 0.0250 265.9)"
+        ]
+      },
+      "audio": {
+        "role": "secondary",
+        "displayName": "Audio violet",
+        "canonical": "#7635aa",
+        "tonalRamp": [
+          "oklch(15% 0.0433 306.1)",
+          "oklch(26% 0.0812 306.1)",
+          "oklch(38% 0.1407 306.1)",
+          "oklch(49% 0.1804 306.1)",
+          "oklch(61% 0.1732 306.1)",
+          "oklch(72% 0.1335 306.1)",
+          "oklch(84% 0.0776 306.1)",
+          "oklch(95% 0.0253 306.1)"
+        ]
+      },
+      "video": {
+        "role": "secondary",
+        "displayName": "Video rose",
+        "canonical": "#b13253",
+        "tonalRamp": [
+          "oklch(15% 0.0393 9.7)",
+          "oklch(26% 0.0736 9.7)",
+          "oklch(38% 0.1276 9.7)",
+          "oklch(49% 0.1636 9.7)",
+          "oklch(61% 0.1570 9.7)",
+          "oklch(72% 0.1211 9.7)",
+          "oklch(84% 0.0703 9.7)",
+          "oklch(95% 0.0229 9.7)"
+        ]
+      },
+      "documents": {
+        "role": "secondary",
+        "displayName": "Document green",
+        "canonical": "#126c5c",
+        "tonalRamp": [
+          "oklch(15% 0.0200 177.0)",
+          "oklch(26% 0.0375 177.0)",
+          "oklch(38% 0.0650 177.0)",
+          "oklch(49% 0.0834 177.0)",
+          "oklch(61% 0.0800 177.0)",
+          "oklch(72% 0.0617 177.0)",
+          "oklch(84% 0.0358 177.0)",
+          "oklch(95% 0.0117 177.0)"
+        ]
+      },
+      "other": {
+        "role": "secondary",
+        "displayName": "Other files",
+        "canonical": "#4a5a78",
+        "tonalRamp": [
+          "oklch(15% 0.0127 262.7)",
+          "oklch(26% 0.0238 262.7)",
+          "oklch(38% 0.0413 262.7)",
+          "oklch(49% 0.0529 262.7)",
+          "oklch(61% 0.0508 262.7)",
+          "oklch(72% 0.0392 262.7)",
+          "oklch(84% 0.0228 262.7)",
+          "oklch(95% 0.0074 262.7)"
+        ]
+      },
+      "folder": {
+        "role": "secondary",
+        "displayName": "Folder blue",
+        "canonical": "#276cce",
+        "tonalRamp": [
+          "oklch(15% 0.0400 258.1)",
+          "oklch(26% 0.0750 258.1)",
+          "oklch(38% 0.1300 258.1)",
+          "oklch(49% 0.1666 258.1)",
+          "oklch(61% 0.1600 258.1)",
+          "oklch(72% 0.1233 258.1)",
+          "oklch(84% 0.0717 258.1)",
+          "oklch(95% 0.0233 258.1)"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night blue",
+        "canonical": "#101d2d",
+        "tonalRamp": [
+          "oklch(15% 0.0087 254.3)",
+          "oklch(26% 0.0163 254.3)",
+          "oklch(38% 0.0283 254.3)",
+          "oklch(49% 0.0363 254.3)",
+          "oklch(61% 0.0349 254.3)",
+          "oklch(72% 0.0269 254.3)",
+          "oklch(84% 0.0156 254.3)",
+          "oklch(95% 0.0051 254.3)"
+        ]
+      },
+      "night-action": {
+        "role": "primary",
+        "displayName": "Pale blue",
+        "canonical": "#a6c9ff",
+        "tonalRamp": [
+          "oklch(15% 0.0204 258.9)",
+          "oklch(26% 0.0383 258.9)",
+          "oklch(38% 0.0665 258.9)",
+          "oklch(49% 0.0852 258.9)",
+          "oklch(61% 0.0818 258.9)",
+          "oklch(72% 0.0630 258.9)",
+          "oklch(84% 0.0366 258.9)",
+          "oklch(95% 0.0119 258.9)"
+        ]
+      },
+      "night-on-action": {
+        "role": "neutral",
+        "displayName": "Night button text",
+        "canonical": "#09284c",
+        "tonalRamp": [
+          "oklch(15% 0.0181 254.8)",
+          "oklch(26% 0.0340 254.8)",
+          "oklch(38% 0.0589 254.8)",
+          "oklch(49% 0.0755 254.8)",
+          "oklch(61% 0.0725 254.8)",
+          "oklch(72% 0.0559 254.8)",
+          "oklch(84% 0.0325 254.8)",
+          "oklch(95% 0.0106 254.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section and dialog headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Library copy and search queries."
+      },
+      "filename": {
+        "displayName": "Filename",
+        "purpose": "Directory entries and recent file captions."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Main actions and standard buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels."
+      },
+      "metadata": {
+        "displayName": "Metadata",
+        "purpose": "Caption sizes and folder counts."
+      },
+      "digest": {
+        "displayName": "Digest",
+        "purpose": "File digest in the inspector."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sample",
+        "value": "0 3px 12px #0a294611, 0 1px 3px #0a29461c",
+        "purpose": "Recent file button."
+      },
+      {
+        "name": "dialog",
+        "value": "0 20px 80px #00000032",
+        "purpose": "Inspector and centred prompts."
+      },
+      {
+        "name": "rail",
+        "value": "8px 8px 24px #10284c32",
+        "purpose": "Navigation at narrow widths."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 25px #14294226",
+        "purpose": "Temporary status notice."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button",
+        "value": "background 0.16s, color 0.16s",
+        "purpose": "Button and link hover colours."
+      },
+      {
+        "name": "reveal",
+        "value": "0.23s cubic-bezier(0.18, 0.8, 0.25, 1)",
+        "purpose": "File inspector entrance."
+      },
+      {
+        "name": "reduced",
+        "value": "none",
+        "purpose": "Disable animations and transitions for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "1040px"
+      },
+      {
+        "name": "menu",
+        "value": "860px"
+      },
+      {
+        "name": "mobile",
+        "value": "620px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Upload",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main toolbar action has a wider horizontal inset.",
+      "html": "<button type=\"button\" class=\"ds-primary\"><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"M12 3v12\" />\n  <path d=\"m17 8-5-5-5 5\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /></svg>Upload</button>",
+      "css": ".ds-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-primary{box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#142942);border:1px solid var(--line,#dfe6ee);border-radius:9px;padding:9px 14px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font:650 14px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background 0.16s,color 0.16s;padding-inline:20px;background:var(--action,#2057cf);border-color:var(--action,#2057cf);color:#fff}.ds-primary:hover,.ds-primary:active{background:#1545aa}.ds-primary:focus-visible{outline:3px solid #3a99fa;outline-offset:2px}.ds-primary:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "Cancel",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A secondary choice in a prompt.",
+      "html": "<button type=\"button\" class=\"ds-cancel\">Cancel</button>",
+      "css": ".ds-cancel{box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#142942);border:1px solid var(--line,#dfe6ee);border-radius:9px;padding:9px 14px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font:650 14px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background 0.16s,color 0.16s;}.ds-cancel:hover,.ds-cancel:active{background:var(--mist,#f3f7fa)}.ds-cancel:focus-visible{outline:3px solid #3a99fa;outline-offset:2px}.ds-cancel:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-cancel{transition:none}}"
+    },
+    {
+      "name": "Grid view",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "A quiet control beside the file filter.",
+      "html": "<button type=\"button\" class=\"ds-plain\" aria-label=\"Grid view\"><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /></svg></button>",
+      "css": ".ds-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-plain{box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#142942);border:1px solid var(--line,#dfe6ee);border-radius:9px;padding:9px 14px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font:650 14px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background 0.16s,color 0.16s;padding:7px;border:0;background:none;color:var(--muted,#536a80)}.ds-plain:hover,.ds-plain:active{background:#edf4fc;color:var(--action,#2057cf)}.ds-plain:focus-visible{outline:3px solid #3a99fa;outline-offset:2px}.ds-plain:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-plain{transition:none}}"
+    },
+    {
+      "name": "Library navigation",
+      "kind": "nav",
+      "refersTo": "navigation-current",
+      "description": "The selected page combines a brighter surface with a heavier label.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Library\"><button class=\"ds-nav\" type=\"button\" aria-current=\"page\"><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" /></svg>My files</button><button class=\"ds-nav\" type=\"button\"><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" /></svg>Starred</button></nav>",
+      "css": ".ds-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-nav{box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#142942);border:1px solid var(--line,#dfe6ee);border-radius:9px;padding:9px 14px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font:650 14px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background 0.16s,color 0.16s;justify-content:flex-start;width:100%;padding:11px 15px;border:0;background:none;gap:13px;color:#cee0f6;font-weight:560}.ds-nav:hover,.ds-nav:active{background:#ffffff12}.ds-nav:focus-visible{outline:3px solid #3a99fa;outline-offset:2px}.ds-nav:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-nav{transition:none}}.ds-rail{display:grid;gap:4px;background:var(--sea,#112d53);padding:18px 17px}.ds-nav[aria-current=\"page\"]{color:white;background:#295490;font-weight:730}.ds-nav[aria-current=\"page\"] .ds-icon{color:#89defe}"
+    },
+    {
+      "name": "Vault search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "The whole search field receives the focus outline.",
+      "html": "<div class=\"ds-search\"><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" /></svg><input class=\"ds-query\" type=\"search\" placeholder=\"Search your vault\" aria-label=\"Search your vault\"><kbd class=\"ds-hint\">Ctrl K</kbd></div>",
+      "css": ".ds-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-search{box-sizing:border-box;display:flex;align-items:center;padding:0 13px;gap:10px;background:var(--mist,#f3f7fa);color:var(--muted,#536a80);height:42px;max-width:475px;border-radius:10px}.ds-search:focus-within{outline:2px solid #79b0ff}.ds-query,.ds-query:hover,.ds-query:focus-visible,.ds-query:active{outline:none;background:none;border:0;padding:0;width:100%;min-width:0;color:var(--ink,#142942);font:14px/1.5 Manrope,system-ui,sans-serif;caret-color:var(--action,#2057cf)}.ds-query::placeholder{color:var(--muted,#536a80)}.ds-hint{font:600 11px Manrope,system-ui,sans-serif;border:1px solid #d3dfeb;background:#fff;padding:2px 6px;white-space:nowrap;border-radius:5px}@media(max-width:1040px){.ds-hint{display:none}}"
+    },
+    {
+      "name": "Vault name",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A labelled field in the vault creation form.",
+      "html": "<label class=\"ds-label\">Vault name<input class=\"ds-field\" placeholder=\"Personal\" maxlength=\"40\" autocomplete=\"off\"></label>",
+      "css": ".ds-label{display:grid;gap:6px;font:650 13px/1.5 Manrope,system-ui,sans-serif;color:var(--ink,#142942)}.ds-field,.ds-field:hover,.ds-field:active{font:500 15px/1.5 Manrope,system-ui,sans-serif;padding:9px 11px;min-width:0;border-radius:8px;border:1px solid #cdd9e6;background:#fff;color:inherit;caret-color:var(--action,#2057cf)}.ds-field:focus-visible{outline:3px solid #3a99fa;outline-offset:2px}"
+    },
+    {
+      "name": "Recent file",
+      "kind": "card",
+      "refersTo": "sample",
+      "description": "An image and its caption open the same file.",
+      "html": "<button class=\"ds-sample\" type=\"button\"><svg aria-hidden=\"true\" class=\"ds-coast\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 360\"><rect width=\"800\" height=\"360\" fill=\"#85d8e4\"/><circle cx=\"635\" cy=\"91\" r=\"57\" fill=\"#fff5c7\"/><path fill=\"#dcf5ed\" d=\"M0 77H354L0 48M433 113H800V101M0 139H549L0 119\"/><path fill=\"#4ea8b9\" d=\"M0 121 263 144 350 124 479 186 800 158V265H0\"/><path fill=\"#1a83a6\" d=\"M0 176H800V360H0\"/><path fill=\"#1ab4ba\" d=\"M300 227 730 199 478 225 800 221V360H0\"/><path fill=\"#94e5d6\" d=\"m140 300 466-51-103 24 297-13v100H0\"/><path fill=\"#fffad8\" d=\"M800 277Q624 272 583 302T284 360H800\"/><path fill=\"#ffca83\" d=\"M800 288Q624 283 590 313T373 360H800\"/><path fill=\"#126778\" d=\"M0 65 245 119 329 185 278 186 330 213 0 252\"/><path fill=\"#10384d\" d=\"M0 115 160 163 194 227 253 254 66 292 0 276\"/><path fill=\"#1d5761\" d=\"M0 217 140 246 248 312 432 360H0\"/><path fill=\"#fdf5de\" d=\"M204 134 215 41H238L249 142Z\"/><path fill=\"#f26e50\" d=\"M212 65H241L244 90H209ZM205 43 226 25 247 43Z\"/><path fill=\"#0c435b\" d=\"M215 45H238V60H215ZM154 122 253 134 287 159 122 139Z\"/><path fill=\"none\" stroke=\"#17485c\" stroke-width=\"4\" d=\"M421 70q12 0 22 9 6-12 22-13M476 43q11 0 17 8 6-10 16-13M499 84q9 0 15 7 7-9 14-10\"/></svg><span class=\"ds-caption\"><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg><strong class=\"ds-name\">Coastline.svg</strong><small class=\"ds-size\">1.1 KiB</small></span></button>",
+      "css": ".ds-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:680}.ds-sample{box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#142942);border:1px solid var(--line,#dfe6ee);border-radius:9px;padding:9px 14px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font:650 14px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background 0.16s,color 0.16s;width:100%;min-width:0;flex-direction:column;padding:0;gap:0;border:0;box-shadow:0 3px 12px #0a294611, 0 1px 3px #0a29461c;border-radius:13px;overflow:hidden}.ds-sample:hover,.ds-sample:active{background:var(--mist,#f3f7fa)}.ds-sample:focus-visible{outline:3px solid #3a99fa;outline-offset:2px}.ds-sample:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-sample{transition:none}}.ds-coast{width:100%;aspect-ratio:2.22}.ds-caption{box-sizing:border-box;display:flex;width:100%;align-items:center;gap:9px;padding:14px}.ds-caption .ds-icon{color:#3359c8}.ds-size{margin-left:auto;color:var(--muted,#536a80);font:500 12px/1.5 Manrope,system-ui,sans-serif;white-space:nowrap}@media(max-width:1040px){.ds-size{display:none}.ds-caption{font-size:13px;padding:12px}}"
+    },
+    {
+      "name": "Directory row",
+      "kind": "custom",
+      "refersTo": "file-row",
+      "description": "A folder, count and size share a single target.",
+      "html": "<button type=\"button\" class=\"ds-row\"><span class=\"ds-identity\"><span class=\"ds-tile\"><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" /></svg></span><span class=\"ds-info\"><strong class=\"ds-name\">Archive</strong><small class=\"ds-count\">1 file</small></span></span><span class=\"ds-date\">Dec 21, 2026</span><span class=\"ds-bytes\">94 B</span><svg aria-hidden=\"true\" class=\"ds-icon\" viewBox=\"0 0 24 24\"><path d=\"m9 18 6-6-6-6\" /></svg></button>",
+      "css": ".ds-icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:680}.ds-row{box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#142942);border:1px solid var(--line,#dfe6ee);border-radius:9px;padding:9px 14px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font:650 14px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background 0.16s,color 0.16s;display:grid;grid-template-columns:minmax(0,1fr) 22% 15% 24px;gap:12px;width:100%;min-height:62px;padding:11px 14px;border:0;border-bottom:1px solid #e6edf5;border-radius:0;text-align:left;font-weight:500}.ds-row:hover,.ds-row:active{background:#f0f7ff}.ds-row:focus-visible{outline:3px solid #3a99fa;outline-offset:2px}.ds-row:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-row{transition:none}}.ds-identity{display:flex;align-items:center;gap:12px;min-width:0}.ds-info{min-width:0}.ds-name,.ds-count{display:block}.ds-tile{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:9px;background:#e6f2ff}.ds-tile .ds-icon{width:23px;height:23px;stroke:#357dde;fill:#62a5ff;stroke-width:1.2}.ds-date,.ds-bytes,.ds-count,.ds-row>.ds-icon{color:var(--muted,#536a80);font-size:13px}.ds-count{font-size:12px}@media(max-width:620px){.ds-row{grid-template-columns:minmax(0,1fr) 68px 18px;gap:6px;padding-inline:6px}.ds-date{display:none}.ds-bytes{font-size:12px}.ds-identity{gap:9px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Coastal field guide",
+    "overview": "Ternvault gives each file two ways to be found. The contact sheet shows what the file looks like. The directory below it lines up names, dates and sizes for a closer comparison.\n\nThe folded wings of the tern and the straight edges of the illustrated coastline carry across to the phone. In the library, the landscapes belong to the sample files. A person's own files supply the pictures in their vault.",
+    "keyCharacteristics": [
+      "A deep blue frame around a quiet reading surface.",
+      "Wide previews with the filename on a separate line below the image.",
+      "Consistent file icons and tabular numbers down the directory."
+    ],
+    "rules": [
+      {
+        "name": "The Filename Rule",
+        "body": "Give the filename the flexible column. Truncate it to one line in the directory and let it wrap in the open file.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep a 12px gap between desktop directory columns so sizes and dates stay easy to compare.",
+      "Do keep the 38px thumbnail visible when the date column disappears.",
+      "Do show the temporary demo label beside the page heading when the rail collapses."
+    ],
+    "donts": [
+      "Don't place filenames over artwork. Keep the full 2.22:1 cover available for the file.",
+      "Don't repeat the contact sheet shadow on directory rows. Use the 1px divider.",
+      "Don't run the 230ms drawer reveal or button transitions when the user requests reduced motion."
+    ]
+  }
+}
