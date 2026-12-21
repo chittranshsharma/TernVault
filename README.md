@@ -7,7 +7,19 @@ Work offline. Sync through Telegram Saved Messages. Recover earlier versions.</p
   <a href="https://github.com/chittranshsharma/TernVault/actions/workflows/checks.yml"><img src="https://github.com/chittranshsharma/TernVault/actions/workflows/checks.yml/badge.svg?branch=main" alt="Build and test status"></a>
   <img src="https://img.shields.io/badge/Python-3.11%20to%203.13-2057cf?style=flat" alt="Python 3.11 to 3.13">
   <img src="https://img.shields.io/badge/Android-11%2B-167667?style=flat" alt="Android 11 and newer">
-  <img src="https://img.shields.io/badge/v0.2.0-development-112d53?style=flat" alt="Development version 0.2.0">
+  <img src="https://img.shields.io/badge/v0.2.0-preview-112d53?style=flat" alt="Preview version 0.2.0">
+</p>
+
+<p align="center">
+  <a href="https://github.com/chittranshsharma/TernVault/releases/download/v0.2.0/Ternvault.exe"><img alt="Download Windows EXE" src="https://img.shields.io/badge/Download%20Windows-EXE-2057cf?style=for-the-badge&amp;labelColor=112d53"></a>
+  <a href="https://github.com/chittranshsharma/TernVault/releases/download/v0.2.0/Ternvault-Android.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download%20Android-APK-167667?style=for-the-badge&amp;labelColor=112d53"></a>
+  <a href="https://github.com/chittranshsharma/TernVault/releases/download/v0.2.0/Ternvault-Demo.exe"><img alt="Try the offline Windows demo EXE" src="https://img.shields.io/badge/Windows%20demo-EXE-496682?style=for-the-badge&amp;labelColor=112d53"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/chittranshsharma/TernVault/releases/tag/v0.2.0">Preview release notes</a> ·
+  <a href="https://github.com/chittranshsharma/TernVault/releases/download/v0.2.0/SHA256SUMS.txt">SHA-256 checksums</a><br>
+  <sub>Windows EXEs are unsigned. The APK uses a development certificate and requires 64-bit Android 11 or newer.</sub>
 </p>
 
 <p align="center">
@@ -28,6 +40,12 @@ Each device keeps a complete encrypted copy. You can use Ternvault locally or co
 > **Development build.** The automated suite uses simulated Telegram storage. Live account sync still needs validation. Start with disposable files and keep independent backups.
 
 ## Try the demo
+
+**Windows** · Download **Windows demo** above and open `Ternvault-Demo.exe`. Keep the filename intact because it selects demo mode. The regular Windows download creates a persistent vault.
+
+**Android** · Install the APK and tap **Explore a sample vault**. You can try both demos without Python or Telegram.
+
+### Run from source
 
 Clone the repository with Python 3.11–3.13 installed. Once dependencies are installed, the sample vault runs offline without an account.
 
