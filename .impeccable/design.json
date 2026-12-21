@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T18:51:10.158Z",
+  "generatedAt": "2026-12-21T17:36:25.486Z",
   "title": "Design System: Ternvault",
   "extensions": {
     "colorMeta": {
@@ -446,7 +446,7 @@
   ],
   "narrative": {
     "northStar": "Coastal field guide",
-    "overview": "Ternvault gives each file two ways to be found. The contact sheet shows what the file looks like. The directory below it lines up names, dates and sizes for a closer comparison.\n\nThe folded wings of the tern and the straight edges of the illustrated coastline carry across to the phone. In the library, the landscapes belong to the sample files. A person's own files supply the pictures in their vault.",
+    "overview": "Ternvault gives each file two ways to be found. The contact sheet shows what the file looks like. The directory below it lines up names, dates and sizes for a closer comparison.\n\nThe folded wings of the tern and the straight edges of the illustrated coastline carry across to the phone. In the library, the landscapes belong to the sample files. A person's own files supply the pictures in their vault.\n\nOn Android, show the path in bold above the size and time. Pair each file with a folded-page icon and place the selected Files, Starred or History tab on the secondary surface.",
     "keyCharacteristics": [
       "A deep blue frame around a quiet reading surface.",
       "Wide previews with the filename on a separate line below the image.",

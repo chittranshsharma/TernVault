@@ -8,13 +8,27 @@ import json
 import os
 import re
 import secrets
+import sys
 import tempfile
 import threading
 import time
 from pathlib import Path, PurePosixPath
 
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
+if hasattr(sys, "getandroidapilevel"):
+    from app.ternvault.viewer import BlockCipher
+
+    class AESGCM:
+        def __init__(self, key):
+            self.backend = BlockCipher(key)
+
+        def encrypt(self, nonce, data, aad):
+            return bytes(self.backend.seal(nonce, data, aad))
+
+        def decrypt(self, nonce, data, aad):
+            return bytes(self.backend.open(nonce, data, aad))
+else:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
 
 BLOCK = 4 * 1024 * 1024
 MAGIC = b"TV01"
@@ -72,7 +86,12 @@ class Vault:
             raise ValueError("Unrecognized archive format.")
         self.root, self.header = root, header
         self.guard = threading.RLock()
-        keys = Scrypt(salt=header[4:], length=64, n=2**16, r=8, p=1).derive(password.encode())
+        if hasattr(sys, "getandroidapilevel"):
+            keys = hashlib.scrypt(
+                password.encode(), salt=header[4:], n=65536, r=8, p=1, dklen=64, maxmem=128 * 1024**2
+            )
+        else:
+            keys = Scrypt(salt=header[4:], length=64, n=2**16, r=8, p=1).derive(password.encode())
         self.cipher = AESGCM(keys[:32])
         self.naming = keys[32:]
         self.catalog = {"records": [], "folders": [], "stars": []}
@@ -227,8 +246,12 @@ class Vault:
             self._available(path, True)
             self.commit(self.catalog | {"folders": [*self.catalog["folders"], path]})
 
+    def next_clock(self):
+        records = self.catalog["records"]
+        return max(len(records), max((r.get("clock", 0) for r in records), default=0)) + 1
+
     def append(self, row):
-        record = row | dict(id=uid(), time=now())
+        record = row | dict(id=uid(), time=now(), clock=self.next_clock())
         self.commit(self.catalog | {"records": [*self.catalog["records"], record]})
         return record
 
@@ -278,7 +301,11 @@ class Vault:
             if action == "trash":
                 self.append(dict(path=path, deleted=True))
             elif action == "star":
-                self.commit(self.catalog | {"stars": sorted(set(self.catalog["stars"]) ^ {path})})
+                stars = sorted(set(self.catalog["stars"]) ^ {path})
+                events = self.catalog.get("star_events", {})
+                counter = events.get(path, [0])[0] + 1
+                event = [counter, uid(), path in stars]
+                self.commit(self.catalog | {"stars": stars, "star_events": events | {path: event}})
             else:
                 raise ValueError("Unknown file action.")
             return path
@@ -294,6 +321,9 @@ class Vault:
         ):
             raise ValueError("Choose a folder separate from vault storage.")
         count = 0
+        sources = self.settings.get("sources", {})
+        baseline = sources.get(alias, {})
+        observed = {}
         for directory, dirs, files in os.walk(base):
             here = Path(directory)
             dirs[:] = [d for d in dirs if (here / d).resolve() == here / d and not d.startswith(".")]
@@ -313,7 +343,11 @@ class Vault:
                 after = file.stat()
                 if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
                     continue
-                if not old or old["blocks"] != blocks:
+                # Compare to the last local source, not a version edited on the phone.
+                observed[path] = digest(encode(blocks))
+                if baseline.get(path) != observed[path] and (not old or old["blocks"] != blocks):
                     self.finish(path, blocks, before.st_size, old and old["id"])
                     count += 1
+        if baseline != observed:
+            self.configure(sources=sources | {alias: observed})
         return count

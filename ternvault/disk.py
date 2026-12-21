@@ -109,10 +109,11 @@ async def handle(app, req):
             if target in nodes:
                 raise web.HTTPPreconditionFailed()
             v._available(target)
+            clock = v.next_clock()
             rows = [
                 *v.catalog["records"],
-                dict(id=uid(), time=now(), path=path, deleted=True),
-                old | dict(id=uid(), time=now(), path=target),
+                dict(id=uid(), time=now(), path=path, deleted=True, clock=clock),
+                old | dict(id=uid(), time=now(), path=target, clock=clock + 1),
             ]
             v.commit(v.catalog | dict(records=rows))
             return web.Response(status=201)

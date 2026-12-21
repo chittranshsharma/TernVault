@@ -110,10 +110,12 @@ function promptFor(title, description, fields, ok) {
   $("fields").replaceChildren();
   for (const [name, label, type = "text", hint = ""] of fields) {
     const l = node("label", "", label),
-      input = node("input");
+      input = node(Array.isArray(type) ? "select" : "input");
+    if (Array.isArray(type))
+      type.forEach((tag) => input.add(new Option(tag, tag)));
     Object.assign(input, {
       name,
-      type,
+      ...(Array.isArray(type) ? {} : { type }),
       placeholder: hint,
       required: true,
       autocomplete: "off",
@@ -123,17 +125,21 @@ function promptFor(title, description, fields, ok) {
   }
   $("modal").showModal();
   return new Promise((resolve) => {
+    let submitted = false;
     $("prompt").onsubmit = (e) => {
       e.preventDefault();
       const values = Object.fromEntries(new FormData(e.target));
-      resolve(values);
+      $("modal").addEventListener("close", () => resolve(values), {
+        once: true,
+      });
+      submitted = true;
       $("modal").close();
     };
     $("modal").addEventListener(
       "close",
       () => {
         $("fields").replaceChildren();
-        resolve(null);
+        if (!submitted) resolve(null);
       },
       { once: true },
     );
@@ -236,10 +242,16 @@ async function refresh(poll = false) {
   $("connection").textContent = uploading
     ? "Importing files"
     : s.job.state === "running"
-      ? "Backing up"
+      ? s.job.sync
+        ? "Syncing…"
+        : "Backing up"
       : s.demo
         ? "Offline demo"
-        : "Local vault";
+        : s.accounts.some((a) => a.sync)
+          ? s.job.error
+            ? "Sync delayed"
+            : "Auto-sync on"
+          : "Local vault";
   $("lock").replaceChildren(
     icon(s.demo ? "power" : "lock"),
     s.demo ? "Quit demo" : "Lock vault",
@@ -326,9 +338,9 @@ function showFile(r) {
       $("feedback").textContent =
         "Verified. All blocks and the file digest match.";
     }),
-    button("Send to Android", "smartphone", async () => {
+    button("Offline copy", "smartphone", async () => {
       const data = await promptFor(
-        "Export for Android",
+        "Make an offline copy",
         "Save an encrypted .tern file, then transfer it to your phone. Use a separate passphrase with at least 12 characters. Maximum file size is 32 MiB.",
         [
           ["password", "Transfer passphrase", "password"],
@@ -635,7 +647,7 @@ function tools() {
         async () => {
           const data = await promptFor(
             "Watch a folder",
-            "Use an absolute path to a folder you own. Its contents will be copied now. Use a new destination name.",
+            "Use an absolute path to a folder you own. Its contents will be copied now and included in Telegram sync if enabled. Use a new destination name.",
             [
               ["path", "Local folder path"],
               ["alias", "Destination folder name"],
@@ -710,22 +722,46 @@ function tools() {
         }),
       );
     line(
-      "Telegram backups",
-      "Send encrypted snapshots to Saved Messages. Backups run on demand. Your device settings and account sessions stay local.",
-      button("Connect", "plus", connect),
+      "Telegram sync",
+      "Sync encrypted files and history via Saved Messages while unlocked. On your phone, sign in and choose vault " +
+        s.tag +
+        ".",
+      button("Connect", "plus", () => connect()),
     );
     for (const a of s.accounts) {
       const r = a.receipt;
       line(
-        a.name,
+        a.name + (a.sync ? " · Auto-sync on" : ""),
         r
-          ? "Last backup " +
+          ? (a.sync ? "Last sync " : "Last backup ") +
               new Date(r.time).toLocaleString() +
               " · " +
               r.uploaded +
               " new blocks"
           : "No completed backup",
-        button("Back up", "cloud-upload", async () => {
+        button(
+          a.sync ? "Pause sync" : "Enable sync",
+          "refresh-cw",
+          async () => {
+            if (
+              !a.sync &&
+              !(await promptFor(
+                "Sync with " + a.name + "?",
+                "Sync all encrypted versions and deletions with this account. Other accounts will switch to manual backups.",
+                [],
+                "Enable sync",
+              ))
+            )
+              return;
+            await api("autosync", { id: a.id, enable: !a.sync });
+            await refresh();
+          },
+        ),
+        button(a.sync ? "Sync now" : "Back up", "cloud-upload", async () => {
+          if (a.sync) {
+            await api("backup", { id: a.id });
+            return refresh();
+          }
           if (
             !(await promptFor(
               "Back up to " + a.name + "?",
@@ -760,8 +796,8 @@ function tools() {
       "All sample files are local. Telegram, device enrollment and watched folders are available in the main app. Quit to discard this vault.",
     );
   line(
-    "Android companion",
-    "Open a file and choose Send to Android to save a passphrase-protected .tern export. The viewer needs no network access.",
+    "Ternvault for Android",
+    "Sign in to the same Telegram account and unlock with your vault passphrase. Both devices keep offline copies. For individual files, Offline copy still creates a portable .tern file.",
   );
   line(
     "Exit Ternvault",
@@ -769,10 +805,19 @@ function tools() {
     button("Quit", "power", quit),
   );
 }
-async function connect() {
+async function connect(join = false) {
+  try {
+    await signIn(join);
+  } finally {
+    await api("cancel").catch(() => {});
+  }
+}
+async function signIn(join) {
   const config = await promptFor(
     "Connect Telegram",
-    "Use your own API credentials from my.telegram.org. They are encrypted inside the local profile.",
+    join
+      ? "Use your API credentials from my.telegram.org to find synced vaults in Saved Messages."
+      : "Use your API credentials from my.telegram.org. Signing in enables automatic sync of this vault and its encrypted history to Saved Messages. Previous accounts switch to manual backups.",
     [
       ["api", "API ID"],
       ["secret", "API hash", "password"],
@@ -799,6 +844,25 @@ async function connect() {
     );
     if (!pw) return;
     res = await api("confirm", pw);
+  }
+  if (join) {
+    if (!res.tags?.length)
+      throw Error(
+        "No vaults found. Enable sync on the first device, then try again.",
+      );
+    const choice = await promptFor(
+      "Open a synced vault",
+      "Match the ID on your other device. This computer will download all encrypted files and history, then sync automatically.",
+      [
+        ["tag", "Vault ID", res.tags],
+        ["name", "New local name", "text", "Personal"],
+        ["password", "Vault passphrase", "password"],
+      ],
+      "Open and sync",
+    );
+    if (!choice) return;
+    await api("join", choice);
+    $("login").reset();
   }
   await refresh();
 }
@@ -924,6 +988,7 @@ function bind() {
       const name = $("profile").value;
       await enter(await deviceKey.unlock(name, s.shortcuts[name]));
     }, $("use-key"));
+  $("join").onclick = () => run(() => connect(true), $("join"));
   $("cancel").onclick = () => $("modal").close();
   $("close").onclick = () => $("drawer").close();
   $("drawer").onclose = () => $("preview").replaceChildren();

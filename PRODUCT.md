@@ -8,7 +8,7 @@ adaptive
 
 ## Stack
 
-Delegated. Python service with a locally served web UI, a Windows launcher and an Android companion using platform APIs. An offline recruiter demo must work without external credentials.
+Delegated. Python service with a locally served web UI, a Windows launcher and a native Android UI with the shared Python vault engine. An offline recruiter demo must work without external credentials.
 
 ## Users
 
@@ -16,7 +16,7 @@ People managing their personal files on a Windows PC and Android phone. Recruite
 
 ## Product Purpose
 
-Keep a local encrypted library, protect work in progress and take selected files onto a phone.
+Keep a local encrypted library, protect work in progress and keep files in sync between a phone and laptop.
 
 ## Operating Context
 
@@ -24,7 +24,7 @@ Users switch between storage accounts, import and find files, preview media, mon
 
 ## Capabilities and Constraints
 
-The project needs independent sources, branding and repository history. Background import must be opt-in. Android access is scoped to explicitly exported files. A successful local import and a successful remote backup are separate events.
+The project needs independent sources, branding and repository history. Background import must be opt-in. Android users can create or join a full vault. Access to other phone files uses the system picker. A successful local import and a successful remote backup are separate events.
 
 ## Brand Commitments
 

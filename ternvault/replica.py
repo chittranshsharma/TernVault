@@ -6,6 +6,7 @@ import asyncio
 import io
 import re
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 
@@ -22,7 +23,11 @@ def session(config):
         StringSession(config.get("session", "")),
         int(config["api"]),
         config["secret"],
+        device_model="Ternvault Android" if hasattr(sys, "getandroidapilevel") else "Ternvault Desktop",
+        app_version="0.2.0",
         receive_updates=False,
+        connection_retries=2,
+        flood_sleep_threshold=0,
     )
 
 
@@ -54,7 +59,11 @@ class SavedMessages:
     async def get(self, tag, name):
         if (tag, name) not in self.messages:
             raise ValueError("Snapshot is missing a required object.")
-        return await self.client.download_media(self.messages[tag, name], file=bytes)
+        message = self.messages[tag, name]
+        limit = 64 * 1024**2 if name.startswith("index-") else 4 * 1024**2 + 28
+        if message.document.size > limit:
+            raise ValueError("Unexpected Telegram document size.")
+        return await self.client.download_media(message, file=bytes)
 
 
 def inventory(catalog):

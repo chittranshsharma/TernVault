@@ -12,10 +12,10 @@ from urllib.parse import quote
 
 from aiohttp import web
 from cryptography.exceptions import InvalidTag
-from telethon.errors import RPCError, SessionPasswordNeededError
+from telethon.errors import FloodWaitError, RPCError
 
-from . import disk, portable, replica
-from .store import BLOCK, Vault, safe, uid, write_atomic
+from . import disk, portable, sync
+from .store import BLOCK, Vault, digest, safe, uid, write_atomic
 
 HERE = Path(__file__).parent
 CSP = (
@@ -108,7 +108,10 @@ class Desktop:
         self.prefix = "/" + self.token + "/"
         self.stop = asyncio.Event()
         self.gate = asyncio.Lock()
-        self.login = None
+        self.login = sync.Login()
+        self.next_sync = 0
+        self.synced_catalog = None
+        self.transfer = None
         self.drive = None
         self.job = {}
         self.tasks = set()
@@ -201,10 +204,16 @@ class Desktop:
                 drive=("http://" + self.host + "/drive/" + self.drive + "/" if self.drive else ""),
                 name=self.v.root.name,
                 watch=s["watch"],
+                tag=digest(self.v.header)[:16],
                 job=self.job,
                 note=self.note,
                 accounts=[
-                    {"id": a["id"], "name": a["name"], "receipt": s["receipts"].get(a["id"])}
+                    {
+                        "id": a["id"],
+                        "name": a["name"],
+                        "receipt": s["receipts"].get(a["id"]),
+                        "sync": a == sync.active(self.v),
+                    }
                     for a in s["accounts"]
                 ],
             )
@@ -219,10 +228,12 @@ class Desktop:
         self.v = None
         self.job = {}
         self.note = ""
-        if self.login:
-            client, _ = self.login
-            self.login = None
-            await client.disconnect()
+        self.next_sync = 0
+        self.synced_catalog = None
+        if self.transfer and not self.transfer.done():
+            self.transfer.cancel()
+            await asyncio.gather(self.transfer, return_exceptions=True)
+        await self.login.clear()
 
     async def close(self):
         for task in list(self.tasks):
@@ -236,13 +247,11 @@ class Desktop:
         while True:
             await asyncio.sleep(3)
             async with self.gate:
+                if self.login.client and time.monotonic() - self.last > 300:
+                    await self.login.clear()
                 if not self.v:
                     continue
-                if (
-                    not self.demo
-                    and time.monotonic() - self.last > 900
-                    and self.job.get("state") != "running"
-                ):
+                if not self.demo and time.monotonic() - self.last > 900:
                     await self.lock()
                 elif self.v and time.monotonic() >= next_scan:
                     next_scan = time.monotonic() + 60
@@ -252,26 +261,42 @@ class Desktop:
                         except Exception as e:
                             self.note = f"Folder import stopped ({type(e).__name__}). Check your folder and retry."
 
+                if (
+                    self.v
+                    and not self.demo
+                    and sync.active(self.v)
+                    and not self.login.client
+                    and self.job.get("state") != "running"
+                ):
+                    if time.monotonic() >= self.next_sync or (
+                        self.job.get("state") != "failed" and self.synced_catalog is not self.v.catalog
+                    ):
+                        self.schedule(sync.active(self.v), True)
+
     async def scan(self):
         count = 0
         for item in self.v.settings["watch"]:
             count += await asyncio.to_thread(self.v.sync, item["path"], item["alias"])
         self.note = f"{count} changes imported at {time.strftime('%H:%M:%S')}."
 
-    async def backup(self, v, account, job):
+    def schedule(self, account, automatic):
+        self.job = dict(state="running", account=account["name"], done=0, total=0, sync=automatic)
+        self.transfer = self.task(self.backup(self.v, account, self.job, automatic))
+
+    async def backup(self, v, account, job, automatic):
         def progress(done, total):
             job.update(done=done, total=total)
 
-        client = replica.session(account)
+        self.synced_catalog = v.catalog
         try:
-            await client.connect()
-            receipt = await replica.replicate(v, replica.SavedMessages(client), progress)
-            v.configure(receipts=v.settings["receipts"] | {account["id"]: receipt})
+            receipt = await sync.exchange(v, account, progress, automatic)
+            self.next_sync = time.monotonic() + 60
             job.update(state="complete", **receipt)
         except Exception as e:
-            job.update(state="failed", error=f"{type(e).__name__}. Reconnect and retry to resume.")
-        finally:
-            await client.disconnect()
+            delay = max(60, e.seconds if isinstance(e, FloodWaitError) else 0)
+            self.next_sync = time.monotonic() + delay
+            retry = f"Retrying in {delay}s." if automatic else "Reconnect and retry."
+            job.update(state="failed", error=f"{type(e).__name__}. {retry}")
 
     async def action(self, req):
         op = req.match_info["op"]
@@ -282,7 +307,8 @@ class Desktop:
                 asyncio.get_running_loop().call_later(0.3, self.stop.set)
                 return web.json_response({}, headers=HEADERS)
             if op not in ("open", "create") and (
-                not self.v or req.headers.get("X-Generation") != self.generation
+                (not self.v and op not in ("connect", "confirm", "join", "cancel"))
+                or req.headers.get("X-Generation") != self.generation
             ):
                 raise ValueError("Vault locked or switched. Refresh this window.")
             self.last = time.monotonic()
@@ -300,9 +326,33 @@ class Desktop:
 
     async def command(self, op, d):
         v = self.v
+        if op in ("connect", "confirm", "join", "cancel"):
+            if self.demo:
+                raise ValueError("Create a personal vault to use this feature.")
+            if op != "cancel" and self.job.get("state") == "running":
+                raise ValueError("Wait for the current transfer to finish.")
+            if op == "cancel":
+                return await self.login.clear()
+            if op == "connect":
+                return await self.login.begin(d)
+            if op == "join":
+                if v:
+                    raise ValueError("Lock the current vault first.")
+                self.v = await self.login.join(self.home / profile(d["name"]), d)
+                self.generation = uid()
+                return self.state()
+            result = await self.login.confirm(d)
+            if result:
+                return result
+            if v:
+                await self.login.attach(v)
+                self.next_sync = 0
+                return {}
+            return {"tags": await self.login.discover()}
         if op in ("create", "open"):
             if v or self.demo:
                 raise ValueError("Lock this vault first.")
+            await self.login.clear()
             root = self.home / profile(d["name"])
             if op == "create" and root.exists():
                 raise ValueError("That vault name is in use.")
@@ -314,8 +364,6 @@ class Desktop:
         if op == "lock":
             if self.demo:
                 raise ValueError("Exit the demo to discard the sample vault.")
-            if self.job.get("state") == "running":
-                raise ValueError("Wait for the active backup to finish.")
             await self.lock()
         elif op == "plan":
             return dict(missing=[h for h in dict.fromkeys(d["hashes"]) if not v.location(h).exists()])
@@ -356,7 +404,10 @@ class Desktop:
             v.configure(watch=[*v.settings["watch"], {"alias": alias, "path": folder}])
             self.note = f"{count} files imported."
         elif op == "unwatch":
-            v.configure(watch=[w for w in v.settings["watch"] if w["alias"] != d["alias"]])
+            v.configure(
+                watch=[w for w in v.settings["watch"] if w["alias"] != d["alias"]],
+                sources={k: x for k, x in v.settings.get("sources", {}).items() if k != d["alias"]},
+            )
         elif op == "scan":
             await self.scan()
         elif op == "passkey":
@@ -365,41 +416,23 @@ class Desktop:
             else:
                 await asyncio.to_thread(Vault.open, v.root, d["password"])
                 write_atomic(v.root / "passkey", d["wrapped"].encode())
-        elif op == "connect":
-            if self.login:
-                await self.login[0].disconnect()
-                self.login = None
-            account = dict(api=int(d["api"]), secret=d["secret"], phone=d["phone"], id=uid())
-            client = replica.session(account)
-            self.login = client, account
-            await client.connect()
-            await client.send_code_request(account["phone"])
-        elif op == "confirm":
-            if not self.login:
-                raise ValueError("Request a login code first.")
-            client, account = self.login
-            try:
-                if d.get("password"):
-                    me = await client.sign_in(password=d["password"])
-                else:
-                    me = await client.sign_in(account["phone"], d["code"])
-            except SessionPasswordNeededError:
-                return {"twoFactor": True}
-            account.update(name=me.first_name or "Telegram", session=client.session.save(), user=me.id)
-            v.configure(accounts=[a for a in v.settings["accounts"] if a["user"] != me.id] + [account])
-            self.login = None
-            await client.disconnect()
-        elif op in ("backup", "disconnect"):
+        elif op in ("backup", "disconnect", "autosync"):
             if self.job.get("state") == "running":
                 raise ValueError("One backup is already running.")
             account = next((a for a in v.settings["accounts"] if a["id"] == d["id"]), None)
             if not account:
                 raise ValueError("Select a connected account.")
             if op == "disconnect":
-                v.configure(accounts=[a for a in v.settings["accounts"] if a != account])
+                v.configure(
+                    accounts=[a for a in v.settings["accounts"] if a != account],
+                    sync=None if account == sync.active(v) else v.settings.get("sync"),
+                )
+            elif op == "autosync":
+                v.configure(sync=account["id"] if d["enable"] else None)
+                self.next_sync = 0
+                self.job = {}
             else:
-                self.job = dict(state="running", account=account["name"], done=0, total=0)
-                self.task(self.backup(v, account, self.job))
+                self.schedule(account, account == sync.active(v))
         else:
             raise ValueError("Unknown request.")
 

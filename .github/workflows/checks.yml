@@ -48,5 +48,8 @@ jobs:
             if (!$manager) { throw "Android command-line tools missing from ANDROID_HOME" }
             & $manager.FullName "platforms;android-35" "build-tools;35.0.0"
           }
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
       - run: ./android/build.ps1
         shell: pwsh

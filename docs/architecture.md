@@ -1,6 +1,6 @@
 # How Ternvault works
 
-A local vault is the primary copy. A backup is a point-in-time replica. An Android export is a third, smaller artifact with a different passphrase. The desktop app can operate without a network connection until the user requests a backup.
+Each unlocked app is an independent writer with a complete local copy. Android embeds Python with Chaquopy and calls the same storage, replication and sync modules as the desktop. The Android activity uses the system document picker and a read-only content provider for file access.
 
 ```mermaid
 flowchart LR
@@ -10,10 +10,10 @@ flowchart LR
   A --> V[Vault]
   V --> I[Encrypted file history]
   V --> O[Encrypted block store]
-  V -->|Explicit backup| T[Telegram Saved Messages]
+  V <-->|Encrypted snapshots and blocks| T[Telegram Saved Messages]
+  T <-->|Same vault ID| M[Android vault]
+  M -->|Read-only grant| F[Selected Android viewer]
   T -->|Verify before publish| R[New profile]
-  V -->|One selected file| P[Portable .tern file]
-  P --> M[Android viewer]
 ```
 
 ## Write path
@@ -29,7 +29,19 @@ A rename through WebDAV writes a removal record and the new file entry in the sa
 
 HTTP byte ranges map to block indices. Only intersecting blocks are decrypted. A block must authenticate before its bytes are yielded. A whole-file verification is a separate operation because seeking may touch only one block. The local service serializes mutations. A single-writer lock prevents two app processes from opening the same home for writing.
 
-## Replication and recovery
+## Automatic synchronization
+
+The first device creates a random vault header. A short digest of the header identifies a vault in Saved Messages. Another device authenticates a snapshot with the passphrase before creating a new local profile. The profile starts empty and can resume its initial download after a restart.
+
+1. Scan tagged documents and decrypt unseen indexes for this vault. Fold each into a single merged catalog to bound memory use. Pre-sync snapshots use their existing record order as logical clocks.
+2. Union immutable versions by ID. Sort by logical counter and random ID to break ties deterministically. A removal is another revision. If two devices edit the same path offline, one version is active and the other remains in History or Recovery. A restore creates another revision. Star changes use independent per-path counters and IDs. Folder entries accumulate.
+3. Verify missing blocks and every incoming file before replacing the catalog. Merge again under the vault lock if the user imported files during download. A failed transfer leaves complete blocks available for reuse.
+4. Upload missing blocks before the encrypted index. The encrypted device settings record seen snapshot IDs and an equivalent remote snapshot. This avoids uploading identical histories under new random nonces on each poll.
+5. Check again after edits and about every minute while unlocked. The Android activity drives polling while visible. Lock cancels transfers. A failed exchange schedules a retry, respecting longer Telegram flood waits. User actions and network exchanges can overlap.
+
+The service exposes a loopback API on desktop. Android uses a private in-process bridge with an asyncio event loop and a serialized command worker. There is no phone-to-laptop connection or hosted Ternvault service.
+
+## Manual backups and recovery
 
 A snapshot captures the current encrypted catalog. Each connected account has a separate login stored in the encrypted device settings. The adapter scans that account's Saved Messages for matching object labels, uploads absent objects, then publishes the encrypted snapshot last. The next attempt repeats the inventory before sending any blocks. The receipt records what the adapter confirmed. A remote listing alone does not prove remote content integrity.
 
@@ -57,6 +69,6 @@ Use an unused drive letter. The address grants read and write access to the unlo
 - The full catalog is loaded in memory and rewritten at commit time. The cost grows with retained versions. A paged encrypted index is a future scalability improvement.
 - The desktop keeps all local blocks. Backups do not free local disk space. A full local verify and a separate restore drill are both useful.
 - Fixed block boundaries are simple to resume and seek. Inserting a byte near the start can change every subsequent block.
-- Folder sync scans contents every minute. A large tree can delay interactive requests. Deleting a still-watched file from the vault can cause it to reappear on the next scan.
-- Replication is manual and one-way. Separate computers can diverge. Restore to a new profile to inspect a backup safely.
-- Android exports are single-file packages capped at 32 MiB. Authenticated decryption requires memory proportional to the exported file.
+- Folder sync scans contents every minute. A large tree can delay interactive requests. Local source fingerprints prevent an unchanged source file from undoing a change or deletion synced from Android. A changed source creates a new revision.
+- A fresh device reads every matching index. Telegram search latency, rate limits and the number of snapshots affect sync time. The adapter limits individual encrypted indexes to 64 MiB. Devices with very large libraries may need more memory. Concurrent path conflicts can still create a file and a folder with the same name across devices.
+- Optional offline exports are single-file packages capped at 32 MiB. Authenticated decryption requires memory proportional to the exported file.
