@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 234" width="1200" height="234" role="img" aria-labelledby="title">
+  <title id="title">Ternvault — a folded tern above a lighthouse at daybreak</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0.15">
+      <stop stop-color="#0b2243"/><stop offset=".44" stop-color="#112d53"/><stop offset="1" stop-color="#326eb0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="234" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="234" fill="url(#sky)"/>
+    <circle cx="996" cy="128" r="71" fill="#ffcc91"/>
+    <path fill="#759fcc" d="M600 178l135-61 33 6 81-37 120 70 149-58 82 16v98H600z"/>
+    <path fill="#427bb8" d="M540 190l208-56 59 7 42-55 84 74 106-10 161-53v96z"/>
+    <path fill="#235387" d="M530 189l191-47 57 22 62-33 131 43 107-15 122-39v80z"/>
+    <path fill="#4b95cc" d="M476 177h740v57H476z"/>
+    <path fill="#ffd2a1" d="M949 177h100l-87 4zm22 8h71l-50 3zm-21 9h75l-28 3zm42 8h53l-45 2z"/>
+    <path fill="#93dceb" d="M675 190h182l-103 3zm113 15h151l-67 3zm-4 13h192l-108 3zm271-31h75l-44 2z"/>
+    <path fill="#112d53" d="M465 157L582 145 666 178 730 184 812 214 726 218 852 234H465z"/>
+    <path fill="#0b2243" d="M465 176l62-18 78 18 11 26 107 15 45 17H465zm548 58 64-22 76-4 29-40 56-15 45-16v97z"/>
+    <g transform="translate(1106 64)">
+      <path fill="#eff9ff" d="M8 25h18l7 72-32 8z"/>
+      <path fill="#8cb4d8" d="M18 25h8l7 72-14 3z"/>
+      <path fill="#f88760" d="M5 54h24l2 17H4zM0 13 17 0l17 13z"/>
+      <path fill="#112d53" d="M4 12h26v13h5v4H0v-4h4zM14 78h6v20h-6z"/>
+      <path fill="#ffe2a2" d="M9 15h16v9H9z"/>
+    </g>
+    <path d="M728 62q12-2 18 5 4-9 17-12m31-17q9 0 13 5 4-7 13-9m43 33q6 0 10 4 3-6 10-7" stroke="#cceeff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g transform="translate(65 64) scale(1.92)">
+      <path fill="#88ebff" d="M1 12 24 18 52 2 30 32Z"/>
+      <path fill="#fff" d="M5 20 24 23 57 13 37 30 17 53 22 32Z"/>
+      <path fill="#48a2ff" d="m22 32 15-2-20 23Z"/>
+    </g>
+    <text x="190" y="145" fill="white" font-family="Arial, sans-serif" font-size="83" font-weight="700" letter-spacing="-3">Ternvault</text>
+  </g>
+</svg>
